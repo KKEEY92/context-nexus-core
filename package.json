@@ -1,0 +1,75 @@
+{
+  "name": "context-nexus-core",
+  "version": "0.1.0",
+  "description": "A local knowledge graph explorer with deterministic layouts and explicit agent scopes.",
+  "author": "KKEEY",
+  "license": "Apache-2.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "npm run bridge && tsc --noEmit",
+    "test": "npm run bridge && vitest run",
+    "verify:demo": "node --import tsx demo/verify-demo-integrity.ts",
+    "build": "npm run typecheck && npm run verify:demo && npm run bundle",
+    "test:watch": "npm run bridge && vitest",
+    "test:clean-room": "vitest run test/clean-room-guard.test.ts",
+    "bundle": "tsc -p tsconfig.core.json && vite build && node scripts/offline.mjs",
+    "ci": "npm run test:clean-room && npm run typecheck && npm run verify:demo && vitest run && npm run bundle && npm run verify:bridge",
+    "bridge": "tsc -p tsconfig.bridge.json",
+    "verify:bridge": "node scripts/check-bridge.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./bridge": {
+      "types": "./dist/core/bridge/bridgeAdapter.d.ts",
+      "import": "./dist/core/bridge/bridgeAdapter.js"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/space-grotesk": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "context-bridge-core": "https://codeload.github.com/KKEEY92/context-bridge-core/tar.gz/e22bfb3b2835daaf64889fa95fbad32fbc2adb08",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vite": "8.4.3",
+    "vitest": "5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KKEEY92/context-nexus-core.git"
+  },
+  "homepage": "https://github.com/KKEEY92/context-nexus-core#readme",
+  "bugs": {
+    "url": "https://github.com/KKEEY92/context-nexus-core/issues"
+  },
+  "keywords": [
+    "knowledge-graph",
+    "local-first",
+    "ai-governance",
+    "privacy-gate",
+    "context-bridge",
+    "typescript"
+  ],
+  "imports": {
+    "#bridge": "./dist/upstream/src/index.js",
+    "#bridge-fixture": "./dist/upstream/tests/helpers/syntheticFixture.js"
+  }
+}

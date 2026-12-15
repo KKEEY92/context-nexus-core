@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "node_modules/context-bridge-core",
+    "outDir": "dist/upstream",
+    "declaration": true,
+    "types": ["node"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmitOnError": true
+  },
+  "include": [
+    "node_modules/context-bridge-core/src/**/*.ts",
+    "node_modules/context-bridge-core/tests/helpers/syntheticFixture.ts",
+    "node_modules/context-bridge-core/examples/two-assistants-handoff/run-demo.ts"
+  ],
+  "exclude": ["node_modules/context-bridge-core/src/cli"]
+}

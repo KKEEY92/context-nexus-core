@@ -1,0 +1,277 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetId": "helios-urban-grid-synthetic-v1",
+  "synthetic": true,
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "description": "Synthetischer 12-Knoten- und 14-Kanten-Demo-Wissensgraph fuer context-nexus-core. Enthaelt keine realen Personen-, Projekt- oder Infrastrukturdaten.",
+  "scopes": [
+    {
+      "id": "public",
+      "label": "Public Docs",
+      "cloudAllowed": true
+    },
+    {
+      "id": "architecture",
+      "label": "System Architecture",
+      "cloudAllowed": true
+    },
+    {
+      "id": "operations",
+      "label": "Grid Operations",
+      "cloudAllowed": false
+    },
+    {
+      "id": "restricted_demo",
+      "label": "Restricted Demo Vault",
+      "cloudAllowed": false
+    }
+  ],
+  "nodes": [
+    {
+      "id": "node-legacy-telemetry",
+      "type": "decision",
+      "label": "ADR-002: Polling Telemetry v0 (Deprecated)",
+      "scope": "public",
+      "cluster": "edge-hardware",
+      "timestamp": "2026-07-01T08:00:00Z",
+      "confidence": 0.94,
+      "sourceRef": "synthetic://docs/adr-002-legacy-polling.md",
+      "summary": "Frueher Entwurf fuer 60-Sekunden-Pull-Abfragen, spaeter durch Event-Telemetrie abgeloest."
+    },
+    {
+      "id": "node-grid-core",
+      "type": "system",
+      "label": "Helios Microgrid Controller",
+      "scope": "architecture",
+      "cluster": "core-platform",
+      "timestamp": "2026-07-12T09:00:00Z",
+      "confidence": 0.98,
+      "sourceRef": "synthetic://docs/adr-001-controller.md",
+      "summary": "Zentrale Steuerkomponente fuer Lastausgleich zwischen Quartiersspeichern."
+    },
+    {
+      "id": "node-edge-sensor",
+      "type": "system",
+      "label": "Substation Telemetry Node v1",
+      "scope": "public",
+      "cluster": "edge-hardware",
+      "timestamp": "2026-07-28T14:30:00Z",
+      "confidence": 0.95,
+      "sourceRef": "synthetic://specs/telemetry-v1.md",
+      "summary": "Offenes Sensor-Modul fuer Spannungs- und Temperaturmessung im 10-Sekunden-Takt."
+    },
+    {
+      "id": "node-inverter-sim",
+      "type": "system",
+      "label": "Battery Inverter Simulator",
+      "scope": "architecture",
+      "cluster": "core-platform",
+      "timestamp": "2026-08-05T10:15:00Z",
+      "confidence": 0.96,
+      "sourceRef": "synthetic://sim/battery-inverter-model.md",
+      "summary": "Deterministisches Simulationsmodell fuer Ladezyklen und Frequenzstabilisierung."
+    },
+    {
+      "id": "node-adr-offline",
+      "type": "decision",
+      "label": "ADR-004: Local-First Failover",
+      "scope": "architecture",
+      "cluster": "core-platform",
+      "timestamp": "2026-08-19T11:15:00Z",
+      "confidence": 1.0,
+      "sourceRef": "synthetic://docs/adr-004-failover.md",
+      "summary": "Regelkreis bleibt bei Cloud-Ausfall mindestens 72 Stunden voll autonom betriebsfaehig."
+    },
+    {
+      "id": "node-load-forecaster",
+      "type": "concept",
+      "label": "Rolling 24h Load Forecaster",
+      "scope": "operations",
+      "cluster": "edge-hardware",
+      "timestamp": "2026-09-09T13:45:00Z",
+      "confidence": 0.89,
+      "sourceRef": "synthetic://ops/load-forecaster-spec.md",
+      "summary": "Lokales Prognosemodell fuer kurzfristige Netzlasten auf Basis der Sensordaten."
+    },
+    {
+      "id": "node-incident-drift",
+      "type": "incident",
+      "label": "Clock Drift Simulation #14",
+      "scope": "operations",
+      "cluster": "reliability",
+      "timestamp": "2026-09-22T18:40:00Z",
+      "confidence": 0.92,
+      "sourceRef": "synthetic://reports/sim-014-clock-drift.md",
+      "summary": "Synthetischer Lasttest deckte Abweichungen bei unsynchronisierten Zeitstempeln auf."
+    },
+    {
+      "id": "node-signed-snapshot",
+      "type": "concept",
+      "label": "Signed Context Snapshot",
+      "scope": "public",
+      "cluster": "governance",
+      "timestamp": "2026-10-15T10:00:00Z",
+      "confidence": 1.0,
+      "sourceRef": "synthetic://bridge/snapshot-spec.md",
+      "summary": "Versionierte Uebergabe von Netzwerkkontext mit SHA-256-Pruefsumme fuer externe Agenten."
+    },
+    {
+      "id": "node-privacy-policy",
+      "type": "decision",
+      "label": "Pre-Inference Privacy Gate",
+      "scope": "architecture",
+      "cluster": "governance",
+      "timestamp": "2026-11-04T16:20:00Z",
+      "confidence": 1.0,
+      "sourceRef": "synthetic://docs/privacy-gate.md",
+      "summary": "Blockiert nicht freigegebene Scopes und unbestaetigte Kanten vor jeder Cloud-Uebergabe."
+    },
+    {
+      "id": "node-demo-secret",
+      "type": "system",
+      "label": "Synthetic Maintenance Keyring",
+      "scope": "restricted_demo",
+      "cluster": "governance",
+      "timestamp": "2026-11-18T08:05:00Z",
+      "confidence": 1.0,
+      "sourceRef": "synthetic://vault/demo-restricted-only.md",
+      "summary": "Platzhalter-Knoten zur Sichtbarmachung der Gate-Blockade im Cloud-Agent-Modus."
+    },
+    {
+      "id": "node-community-audit",
+      "type": "concept",
+      "label": "Open Hardware Reliability Audit",
+      "scope": "public",
+      "cluster": "reliability",
+      "timestamp": "2026-11-28T15:00:00Z",
+      "confidence": 0.97,
+      "sourceRef": "synthetic://audits/reliability-review-2026.md",
+      "summary": "Unabhaengige Review-Checkliste fuer Failover-Pfade und reproduzierbare Simulationen."
+    },
+    {
+      "id": "node-release-v1",
+      "type": "concept",
+      "label": "Public Grid Benchmark v1.0",
+      "scope": "public",
+      "cluster": "reliability",
+      "timestamp": "2026-12-10T12:00:00Z",
+      "confidence": 0.99,
+      "sourceRef": "synthetic://releases/benchmark-v1.md",
+      "summary": "Reproduzierbarer Referenzlauf ueber alle vier Visualisierungs-Layouts."
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-01",
+      "source": "node-grid-core",
+      "target": "node-edge-sensor",
+      "relation": "depends_on",
+      "verified": true,
+      "timestamp": "2026-07-28T15:00:00Z"
+    },
+    {
+      "id": "edge-02",
+      "source": "node-edge-sensor",
+      "target": "node-legacy-telemetry",
+      "relation": "supersedes",
+      "verified": true,
+      "timestamp": "2026-07-28T15:10:00Z"
+    },
+    {
+      "id": "edge-03",
+      "source": "node-grid-core",
+      "target": "node-inverter-sim",
+      "relation": "depends_on",
+      "verified": true,
+      "timestamp": "2026-08-05T11:00:00Z"
+    },
+    {
+      "id": "edge-04",
+      "source": "node-adr-offline",
+      "target": "node-grid-core",
+      "relation": "governs",
+      "verified": true,
+      "timestamp": "2026-08-19T11:20:00Z"
+    },
+    {
+      "id": "edge-05",
+      "source": "node-adr-offline",
+      "target": "node-inverter-sim",
+      "relation": "governs",
+      "verified": true,
+      "timestamp": "2026-08-19T11:25:00Z"
+    },
+    {
+      "id": "edge-06",
+      "source": "node-load-forecaster",
+      "target": "node-edge-sensor",
+      "relation": "depends_on",
+      "verified": true,
+      "timestamp": "2026-09-09T14:00:00Z"
+    },
+    {
+      "id": "edge-07",
+      "source": "node-incident-drift",
+      "target": "node-edge-sensor",
+      "relation": "affects",
+      "verified": true,
+      "timestamp": "2026-09-22T19:00:00Z"
+    },
+    {
+      "id": "edge-08",
+      "source": "node-incident-drift",
+      "target": "node-load-forecaster",
+      "relation": "affects",
+      "verified": true,
+      "timestamp": "2026-09-22T19:05:00Z"
+    },
+    {
+      "id": "edge-09",
+      "source": "node-signed-snapshot",
+      "target": "node-incident-drift",
+      "relation": "mitigates",
+      "verified": true,
+      "timestamp": "2026-10-15T10:30:00Z"
+    },
+    {
+      "id": "edge-10",
+      "source": "node-privacy-policy",
+      "target": "node-signed-snapshot",
+      "relation": "governs",
+      "verified": true,
+      "timestamp": "2026-11-04T16:30:00Z"
+    },
+    {
+      "id": "edge-11",
+      "source": "node-privacy-policy",
+      "target": "node-demo-secret",
+      "relation": "blocks_cloud_export",
+      "verified": true,
+      "timestamp": "2026-11-18T08:10:00Z"
+    },
+    {
+      "id": "edge-12",
+      "source": "node-community-audit",
+      "target": "node-adr-offline",
+      "relation": "verified_by",
+      "verified": true,
+      "timestamp": "2026-11-28T15:30:00Z"
+    },
+    {
+      "id": "edge-13",
+      "source": "node-community-audit",
+      "target": "node-inverter-sim",
+      "relation": "verified_by",
+      "verified": false,
+      "timestamp": "2026-11-29T09:15:00Z"
+    },
+    {
+      "id": "edge-14",
+      "source": "node-release-v1",
+      "target": "node-community-audit",
+      "relation": "published_as",
+      "verified": true,
+      "timestamp": "2026-12-10T12:15:00Z"
+    }
+  ]
+}

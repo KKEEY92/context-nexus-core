@@ -1,0 +1,33 @@
+{
+  "manifestVersion": "1.0.0",
+  "generatedAt": "2026-12-15T00:00:00Z",
+  "syntheticOnly": true,
+  "license": "Apache-2.0",
+  "artifact": {
+    "path": "demo/synthetic-graph.v1.json",
+    "datasetId": "helios-urban-grid-synthetic-v1",
+    "graphSchemaVersion": "1.0.0",
+    "hashAlgorithm": "sha256",
+    "hashMode": "raw-file-bytes",
+    "sha256": "bcf2ca48f6d942055792b5dcd7aa6aa656dcacae1aff3346284b43604ac59a19",
+    "counts": {
+      "scopes": 4,
+      "nodes": 12,
+      "edges": 14
+    }
+  },
+  "expectedGateOutcomes": {
+    "localAgent": {
+      "allowedNodes": 12,
+      "blockedNodes": 0,
+      "allowedEdges": 14,
+      "blockedEdges": 0
+    },
+    "cloudAgent": {
+      "allowedNodes": 9,
+      "blockedNodes": 3,
+      "allowedEdges": 8,
+      "blockedEdges": 6
+    }
+  }
+}
